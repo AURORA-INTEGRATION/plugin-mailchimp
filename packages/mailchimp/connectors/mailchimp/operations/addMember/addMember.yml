@@ -1,0 +1,22 @@
+kind: python_service
+id: common.connectors.mailchimp.addMember
+name: Mailchimp — Add list member
+description: Add or update a member to an audience (list).
+script: connectors/mailchimp/operations/addMember/addMember.py
+input:
+  mailchimp_alias: { type: string, required: true, description: Mailchimp connector instance alias. }
+  list_id: { type: string, required: true, description: Audience (list) id. }
+  email: { type: string, required: true, description: Member email. }
+  status: { type: string, required: false, default: subscribed, description: subscribed, pending, unsubscribed. }
+  merge_fields: { type: object, required: false, description: Merge fields (FNAME, LNAME...). }
+output:
+  status_code: { type: integer }
+  body: { type: any, description: Member object. }
+ui:
+  mode: form
+  operation: addMember
+  fields:
+    - { name: list_id, label: List id, type: text, required: true }
+    - { name: email, label: Email, type: text, required: true }
+    - { name: status, label: Status, type: text }
+    - { name: merge_fields, label: Merge fields, type: keyvalue }

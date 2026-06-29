@@ -1,0 +1,26 @@
+kind: connector
+id: common.connectors.mailchimp
+type: mailchimp
+name: Mailchimp
+description: Mailchimp Marketing — list members (API key).
+icon: Mail
+fields:
+  api_key:
+    type: string
+    required: true
+    secret: true
+    description: Mailchimp API key.
+  server_prefix:
+    type: string
+    required: true
+    description: Data center prefix (the us21 in your account URL).
+    placeholder: "us21"
+
+# ── Studio metadata (ignored by the engine validator) ──
+client: connectors/mailchimp/client.py
+operations:
+  - common.connectors.mailchimp.addMember
+ui:
+  color: "#ffe01b"
+  group: Marketing
+  menu: Mailchimp
